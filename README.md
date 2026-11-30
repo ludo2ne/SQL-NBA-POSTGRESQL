@@ -52,33 +52,33 @@ The configuration is complete; it's time to run the script to load the data :
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Etudiant
+    actor Student
     participant VSCode
     participant S3
     participant PostgreSQL
     participant CloudBeaver
 
-    Etudiant->>VSCode: Lance 5_import_for_students.py
+    Student->>VSCode: Runs 5_import_for_students.py
 
-    Note over VSCode: Script Python
+    Note over VSCode: Python script
 
-    VSCode->>S3: Téléchargement de nba.dump
-    S3-->>VSCode: Retour du dump
-    Note over VSCode: Enregistrement local dans data/nba.dump
+    VSCode->>S3: Downloads nba.dump
+    S3-->>VSCode: Returns the dump
+    Note over VSCode: Saves the file locally to data/nba.dump
 
-    VSCode->>PostgreSQL: Connexion à la base (en utilisant fichier .env)
-    VSCode->>PostgreSQL: DROP puis CREATE SCHEMA nba
-    Note over PostgreSQL: Schéma créé
+    VSCode->>PostgreSQL: Connects to the database (using .env file)
+    VSCode->>PostgreSQL: DROP then CREATE SCHEMA nba
+    Note over PostgreSQL: Schema created
 
-    Note over VSCode: Exécution de pg_restore
-    VSCode->>PostgreSQL: Restauration du dump
-    Note over PostgreSQL: Tables crées
-    PostgreSQL-->>VSCode: Fin de la restauration
+    Note over VSCode: Runs pg_restore
+    VSCode->>PostgreSQL: Restores the dump
+    Note over PostgreSQL: Tables created
+    PostgreSQL-->>VSCode: Restoration completed
 
-    VSCode-->>Etudiant: Import terminé
+    VSCode-->>Student: Import completed
 
-    CloudBeaver->>PostgreSQL: Consultation du schéma
-    PostgreSQL-->>CloudBeaver: Tables et données
+    CloudBeaver->>PostgreSQL: Queries the schema
+    PostgreSQL-->>CloudBeaver: Tables and data
 ```
 
 
