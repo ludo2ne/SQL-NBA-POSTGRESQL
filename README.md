@@ -27,24 +27,24 @@ POSTGRESQL_SCHEMA=nba
 
 You will first set up your development environment, configure your database connection, and ensure that the required PostgreSQL tools are available. Then, you will run an import script to restore the NBA database and verify that the `nba` schema has been successfully created.
 
+Let's start by cloning the code repository in VSCode:
+
 - [ ] Open a *Vscode-python* service
 - [ ] Open a terminal
   - `≡` ➡️ Terminal ➡️ New (shortcut: CTRL + ù)
 - [ ] Clone this repository using *https*
 - [ ] Open Folder of the cloned repository
   - `≡` ➡️ File ➡️ Open Folder (or using command: )`code-server SQL-NBA-POSTGRESQL`
+
+Let's configure the system to install the necessary tools and connect to the database:
+
 - [ ] Install needed packages
-- [ ] Create `.env` file
-- [ ] Fill values using your own PostgreSQL database
+- [ ] Create and fill in `.env` file
 - [ ] Check pg_restore version : `pg_restore --version`
   - It must be 17 or higher
+  - If not: `sudo apt update` and `sudo apt install postgresql-client-17`
 
-<details>
-  <summary>If not</summary>
-- [ ] Update *pg_restore* version (actual version is 16 on VScode-python, needed : 17)
-  - `sudo apt update`
-  - `sudo apt install postgresql-client-17`
-</details>
+The configuration is complete; it's time to run the script to load the data :
 
 - [ ] Run script `5_import_for_students.py`
 - [ ] Check using cloudBeaver that the nba schema has been created in your database 
