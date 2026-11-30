@@ -49,6 +49,38 @@ The configuration is complete; it's time to run the script to load the data :
 - [ ] Run script `5_import_for_students.py`
 - [ ] Check using cloudBeaver that the nba schema has been created in your database 
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Etudiant
+    participant VSCode
+    participant S3
+    participant PostgreSQL
+    participant CloudBeaver
+
+    Etudiant->>VSCode: Lance 5_import_for_students.py
+
+    Note over VSCode: Script Python
+
+    VSCode->>S3: Téléchargement de nba.dump
+    S3-->>VSCode: Retour du dump
+    Note over VSCode: Enregistrement local dans data/nba.dump
+
+    VSCode->>PostgreSQL: Connexion à la base (en utilisant fichier .env)
+    VSCode->>PostgreSQL: DROP puis CREATE SCHEMA nba
+    Note over PostgreSQL: Schéma créé
+
+    Note over VSCode: Exécution de pg_restore
+    VSCode->>PostgreSQL: Restauration du dump
+    Note over PostgreSQL: Tables crées
+    PostgreSQL-->>VSCode: Fin de la restauration
+
+    VSCode-->>Etudiant: Import terminé
+
+    CloudBeaver->>PostgreSQL: Consultation du schéma
+    PostgreSQL-->>CloudBeaver: Tables et données
+```
+
 
 ## Teacher
 
