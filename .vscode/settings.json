@@ -1,26 +1,37 @@
 {
-    "ruff.lint.enable": true,
+    "workbench.colorTheme": "Dark Modern",
+    "editor.fontSize": 16,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true,
     "[python]": {
-        "editor.defaultFormatter": "charliermarsh.ruff",
-        "editor.formatOnSave": true,
-        "editor.insertSpaces": true,
         "editor.tabSize": 4,
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.wordWrap": "wordWrapColumn",
+        "editor.wrappingIndent": "indent",
+        "editor.wordWrapColumn": 120,
+        "editor.rulers": [
+            120
+        ],
+        "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit",
+            "source.addMissingImports": "explicit"
+        },
+        "editor.inlayHints.enabled": "off",
     },
-    "editor.codeActionsOnSave": {
-        "source.fixAll": "explicit",            
-        "source.organizeImports": "explicit"
-    },
-    "editor.rulers": [100],
-    "ruff.lineLength": 100,
+    "ruff.lint.enable": true,
+    "ruff.lineLength": 120,
     "flake8.enabled": false,
-    "python.analysis.extraPaths": [
-        "./*"
-    ],
     "python.languageServer": "Jedi",
     "terminal.integrated.defaultProfile.windows": "Git Bash",
     "files.exclude": {
         "**/__pycache__": true,
-        "**/.pytest_cache": true
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true,
+        "**/.mypy_cache": true,
+        "**/*.egg-info": true,
+        "**/.venv": true
     },
     "python.testing.unittestArgs": [
         "-v",
